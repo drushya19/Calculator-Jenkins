@@ -9,7 +9,7 @@ pipeline {
     }
 
     environment {
-    DOCKER_REPO = 'drushya19/calculator-jenkins'
+    DOCKER_REPO = 'dradityacr/calculator-jenkins'
 }
 
 
@@ -42,7 +42,14 @@ pipeline {
         }
   
 
-  
+    stage('SonarQube Analysis') {
+            steps {
+                echo 'Starting SonarQube analysis'
+                withSonarQubeEnv('SonarQube-Local') {
+                    bat 'mvn sonar:sonar'
+                }
+            }
+        }
 
     stage('Docker Image Build') {
     steps {
